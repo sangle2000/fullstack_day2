@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile - Lê Hà Thanh Sang</title>
+    <style>
+      /* CSS Định dạng giao diện */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background-color: #f0f2f5;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        color: #333;
+      }
+
+      .profile-card {
+        background-color: #ffffff;
+        width: 100%;
+        max-width: 450px;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+        text-align: center;
+      }
+
+      .avatar {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 4px solid #007bff;
+        margin-bottom: 15px;
+      }
+
+      h1 {
+        font-size: 24px;
+        margin-bottom: 5px;
+        color: #1a1a1a;
+      }
+
+      .tagline {
+        font-size: 14px;
+        color: #666;
+        margin-bottom: 25px;
+        font-style: italic;
+      }
+
+      .info-group {
+        text-align: left;
+        margin-bottom: 20px;
+      }
+
+      .info-group h2 {
+        font-size: 18px;
+        border-bottom: 2px solid #007bff;
+        padding-bottom: 5px;
+        margin-bottom: 10px;
+        display: inline-block;
+      }
+
+      .info-group ul {
+        list-style-type: none;
+      }
+
+      .info-group li {
+        margin-bottom: 8px;
+        font-size: 15px;
+        line-height: 1.5;
+      }
+
+      .info-group li strong {
+        color: #444;
+        display: inline-block;
+        width: 100px;
+      }
+
+      /* Danh sách sở thích có icon bullet point tự tạo */
+      .hobbies li::before {
+        content: "✨";
+        margin-right: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="profile-card">
+      <img src="https://via.placeholder.com/120" alt="Avatar" class="avatar" />
+
+      <h1>Lê Hà Thanh Sang</h1>
+      <p class="tagline">Yêu công nghệ & Thích sáng tạo</p>
+
+      <div class="info-group">
+        <h2>Thông tin cơ bản</h2>
+        <ul>
+          <li><strong>Ngày sinh:</strong> [Điền ngày/tháng/năm sinh]</li>
+          <li><strong>Quê quán:</strong> [Điền tên tỉnh/thành phố]</li>
+          <li><strong>Nơi ở:</strong> [Điền nơi ở hiện tại]</li>
+        </ul>
+      </div>
+
+      <div class="info-group">
+        <h2>Sở thích</h2>
+        <ul class="hobbies">
+          <li>Lập trình và tìm hiểu công nghệ web mới</li>
+          <li>Sưu tầm, custom và gõ bàn phím cơ</li>
+          <li>Nghe nhạc, đọc sách lúc rảnh rỗi</li>
+          <li>[Thêm sở thích khác của bạn vào đây]</li>
+        </ul>
+      </div>
+    </div>
+  </body>
+</html>

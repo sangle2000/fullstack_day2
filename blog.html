@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blog</title>
+    <link rel="stylesheet" href="./assets/css/prism.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Hướng Dẫn Xây Dựng Ứng Dụng Todo List Cơ Bản Từ A-Z</h1>
+
+      <h2>Bước 1: Xây dựng bộ khung giao diện với HTML</h2>
+      <p>
+        Mọi ứng dụng web đều bắt đầu với một bộ khung vững chắc. Trong bước này,
+        chúng ta sẽ tạo giao diện cơ bản bao gồm một tiêu đề, một ô nhập liệu
+        (input) để gõ tên công việc, một nút bấm (button) để xác nhận thêm, và
+        một danh sách trống (ul) để hiển thị các công việc sau này.
+      </p>
+
+      <pre>
+        <code class="language-html">
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;vi&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;InnoGen Todo App&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class=&quot;container&quot;&gt;
+        &lt;h1&gt;Danh S&aacute;ch C&ocirc;ng Vi&#x1EC7;c&lt;/h1&gt;
+        &lt;div class=&quot;input-wrapper&quot;&gt;
+            &lt;input type=&quot;text&quot; id=&quot;taskInput&quot; placeholder=&quot;Nh&#x1EAD;p c&ocirc;ng vi&#x1EC7;c m&#x1EDB;i...&quot;&gt;
+            &lt;button id=&quot;addButton&quot;&gt;Th&ecirc;m&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;ul id=&quot;taskList&quot;&gt;
+            &lt;/ul&gt;
+    &lt;/div&gt;
+    &lt;script src=&quot;script.js&quot;&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code>
+      </pre>
+      <h3>Giải thích mã nguồn HTML:</h3>
+      <ul>
+        <li>
+          <code class="language-html"
+            >&lt;div class=&quot;container&quot;&gt;</code
+          >: Hoạt động như một chiếc hộp gói gọn toàn bộ ứng dụng, giúp chúng ta
+          dễ dàng căn giữa và kiểm soát kích thước tổng thể trên trang web.
+        </li>
+        <li>
+          <code class="language-html"
+            >&lt;input type=&quot;text&quot; id=&quot;taskInput&quot;&gt;</code
+          >
+          Thẻ này tạo ra một trường nhập liệu văn bản. Thuộc tính id cực kỳ quan
+          trọng vì nó đóng vai trò là "địa chỉ" để JavaScript có thể tìm và lấy
+          dữ liệu người dùng đã gõ.
+        </li>
+        <li>
+          <code class="language-html">&lt;ul id=&quot;taskList&quot;&gt;</code
+          >Thẻ định nghĩa một danh sách không có thứ tự. Ban đầu nó trống rỗng,
+          nhưng sau này mỗi khi người dùng thêm công việc, JavaScript sẽ tự động
+          chèn các thẻ <code class="language-html">&lt;li&gt;</code>(danh mục)
+          vào bên trong thẻ này.
+        </li>
+      </ul>
+
+      <h2>Bước 2: Trang điểm cho ứng dụng bằng CSS</h2>
+      <p>
+        Giao diện HTML thuần túy trông sẽ khá thô sơ. Để ứng dụng trông bắt mắt,
+        gọn gàng và mang lại trải nghiệm tốt hơn, chúng ta sẽ thêm một chút "ma
+        thuật" CSS. Đoạn mã dưới đây sẽ căn giữa ứng dụng, thiết kế lại ô nhập
+        liệu và tạo kiểu cho các nút bấm.
+      </p>
+      <pre>
+        <code class="language-css">
+/* Reset CSS cơ bản */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f4f7f6;
+    display: flex;
+    justify-content: center;
+    padding-top: 50px;
+}
+
+.container {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    width: 400px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.input-wrapper {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+#taskInput {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    outline: none;
+}
+
+#addButton {
+    padding: 10px 15px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#addButton:hover {
+    background-color: #218838;
+}
+
+ul {
+    list-style: none;
+}
+
+li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    background: #f9f9f9;
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 8px;
+    border-radius: 4px;
+}
+
+.delete-btn {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    background-color: #c82333;
+}
+        </code>
+      </pre>
+      <h3>Giải thích mã nguồn CSS:</h3>
+      <ul>
+        <li>
+          <code class="language-css">display: flex</code>: Được sử dụng nhiều
+          lần (trong <code class="language-css">body</code>,
+          <code class="language-css">.input-wrapper</code>, và
+          <code class="language-css">li</code>). Flexbox là công cụ tuyệt vời để
+          bố trí các phần tử. Trong thẻ <code class="language-css">li</code>,
+          <code class="language-css">justify-content: space-between</code> giúp
+          đẩy nội dung công việc sang mép trái và nút Xóa sang mép phải cực kỳ
+          dễ dàng.
+        </li>
+        <li>
+          <code class="language-css">box-sizing: border-box</code>: Đảm bảo rằng
+          <code class="language-css">padding</code> và
+          <code class="language-css">border</code> được tính vào tổng chiều rộng
+          và chiều cao của phần tử, giúp tránh tình trạng giao diện bị vỡ khi
+          thêm khoảng cách.
+        </li>
+        <li>
+          <code class="language-css">:hover</code>: Đây là một pseudo-class tạo
+          hiệu ứng chuyển màu nền khi người dùng di chuột qua các nút (Thêm và
+          Xóa), giúp giao diện tương tác và sinh động hơn.
+        </li>
+      </ul>
+
+      <h2>Bước 3: Thổi hồn vào ứng dụng với JavaScript</h2>
+      <p>
+        Đây là phần cốt lõi nhất. Chúng ta sẽ viết mã JavaScript để lắng nghe sự
+        kiện click vào nút "Thêm", lấy nội dung chữ từ ô input, tạo ra một phần
+        tử danh sách mới và gắn vào HTML. Đồng thời, mỗi phần tử mới cũng sẽ đi
+        kèm một nút "Xóa" có khả năng tự hủy chính dòng công việc đó.
+      </p>
+
+      <pre>
+        <code class="language-js">
+// 1. Lấy các phần tử từ DOM
+const taskInput = document.getElementById('taskInput');
+const addButton = document.getElementById('addButton');
+const taskList = document.getElementById('taskList');
+
+// 2. Thêm sự kiện click cho nút "Thêm"
+addButton.addEventListener('click', function() {
+    // Lấy giá trị trong ô input và loại bỏ khoảng trắng thừa
+    const taskText = taskInput.value.trim();
+
+    // Kiểm tra xem người dùng có nhập dữ liệu hay không
+    if (taskText === '') {
+        alert('Vui lòng nhập tên công việc!');
+        return; 
+    }
+
+    // 3. Tạo thẻ &lt;li&gt; mới
+    const li = document.createElement('li');
+
+    // 4. Tạo thẻ &lt;span&gt; chứa nội dung công việc
+    const span = document.createElement('span');
+    span.textContent = taskText;
+
+    // 5. Tạo nút "Xóa"
+    const deleteBtn = document.createElement('button');
+    deleteBtn.textContent = 'Xóa';
+    deleteBtn.classList.add('delete-btn');
+
+    // 6. Thêm sự kiện click để xóa công việc
+    deleteBtn.addEventListener('click', function() {
+        li.remove();
+    });
+
+    // 7. Gắn thẻ &lt;span&gt; và nút "Xóa" vào trong thẻ &lt;li&gt;
+    li.appendChild(span);
+    li.appendChild(deleteBtn);
+
+    // 8. Gắn thẻ &lt;li&gt; hoàn chỉnh vào danh sách &lt;li&gt;
+    taskList.appendChild(li);
+
+    // 9. Xóa trắng ô input để sẵn sàng nhập công việc tiếp theo
+    taskInput.value = '';
+});
+        </code>
+      </pre>
+      <h3>Giải thích mã nguồn JavaScript:</h3>
+      <ul>
+        <li>
+          <code class="language-js">document.getElementById(...)</code>: Đây là
+          cách chúng ta thiết lập cầu nối giữa JavaScript và giao diện HTML. Các
+          biến này sẽ đại diện cho các thành phần trên trang.
+        </li>
+        <li>
+          <code class="language-js">addEventListener('click', ...)</code>: Hàm
+          này giúp trình duyệt "lắng nghe" và chờ đợi. Khi người dùng click
+          chuột vào nút, khối lệnh bên trong function sẽ được kích hoạt ngay lập
+          tức.
+        </li>
+        <li>
+          <code class="language-js">document.createElement(...)</code>: Thay vì
+          viết cứng HTML, lệnh này cho phép chúng ta linh hoạt tạo ra các thẻ
+          HTML mới (<code class="language-js">li</code>,
+          <code class="language-js">span</code>,
+          <code class="language-js">button</code>) ngay trong bộ nhớ (RAM) trong
+          quá trình ứng dụng đang chạy.
+        </li>
+        <li>
+          <code class="language-js">appendChild(...)</code>: Đóng vai trò như
+          keo dán. Nó lấy các phần tử vừa được tạo ra trong bộ nhớ và dán chúng
+          vào trong cấu trúc HTML thực tế trên màn hình (DOM tree).
+        </li>
+        <li>
+          <code class="language-js">li.remove()</code>: Khi nút Xóa được bấm,
+          lệnh này sẽ tìm chính xác thẻ <code class="language-js">li</code> đang
+          chứa nó và xóa sổ thẻ <code class="language-js">li</code> đó khỏi giao
+          diện.
+        </li>
+      </ul>
+      <p>
+        Với 3 bước trên, bạn đã có một ứng dụng Todo List hoàn chỉnh. Việc bóc
+        tách rõ ràng giữa cấu trúc (HTML), phong cách (CSS) và logic (JS) không
+        chỉ giúp code dễ đọc mà còn tạo nền tảng tư duy vững chắc để tiến tới
+        các framework mạnh mẽ hơn sau này!
+      </p>
+    </main>
+    <script src="./prism.js"></script>
+  </body>
+</html>
